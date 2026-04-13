@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanggar Panglimah</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #fff5e6;
+}
+
+/* HEADER */
+header {
+  background: #b22222;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+/* NAV */
+nav {
+  background: #8b0000;
+  text-align: center;
+  padding: 10px;
+}
+
+nav a {
+  color: white;
+  margin: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a.active {
+  background: white;
+  color: #b22222;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+/* LAYOUT */
+.container {
+  display: flex;
+  max-width: 1000px;
+  margin: auto;
+  padding: 10px;
+  gap: 10px;
+}
+
+.sidebar {
+  width: 25%;
+  background: #ffe4c4;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 8px;
+  text-decoration: none;
+  color: black;
+  border-radius: 5px;
+}
+
+.sidebar a.active {
+  background: #b22222;
+  color: white;
+}
+
+/* CONTENT */
+.content {
+  width: 75%;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+/* ANIMASI */
+.section {
+  display: none;
+  animation: fade 0.5s;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* FORM */
+input, textarea, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+input[type=submit] {
+  background: #b22222;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background: #8b0000;
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+  .container {flex-direction: column;}
+  .sidebar, .content {width:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>💃 Sanggar Panglimah</h1>
+  <p>✨ Seni Tari Nusantara ✨</p>
+</header>
+
+<nav>
+  <a href="#" onclick="tampil('home',this)" class="active">Home</a>
+  <a href="#" onclick="tampil('profil',this)">Profil</a>
+  <a href="#" onclick="tampil('gallery',this)">Gallery</a>
+  <a href="#" onclick="tampil('jadwal',this)">Jadwal</a>
+</nav>
+
+<div class="container">
+
+<div class="sidebar">
+  <b>Menu</b><br><br>
+  <a href="#" onclick="tampil('home',this)" class="active">🏠 Home</a>
+  <a href="#" onclick="tampil('profil',this)">💃 Profil</a>
+  <a href="#" onclick="tampil('gallery',this)">📸 Gallery</a>
+  <a href="#" onclick="tampil('jadwal',this)">📅 Jadwal</a>
+</div>
+
+<div class="content">
+
+  <!-- HOME -->
+  <div id="home" class="section" style="display:block;">
+    <h3>📰 Berita Sanggar</h3>
+    <p>🎭 Sanggar tampil di festival budaya daerah!</p>
+    <p>💃 Pendaftaran anggota baru dibuka sekarang!</p>
+  </div>
+
+  <!-- PROFIL -->
+  <div id="profil" class="section">
+    <h3>📝 Formulir Pendaftaran</h3>
+
+    <form onsubmit="kirimData(event)">
+      <label>Nama:</label>
+      <input type="text" id="nama" required>
+
+      <label>Email:</label>
+      <input type="email" id="email" required>
+
+      <label>Password:</label>
+      <input type="password" id="password" required>
+
+      <label>Jenis Kelamin:</label>
+      <input type="radio" name="jk" value="Laki-laki"> Laki-laki
+      <input type="radio" name="jk" value="Perempuan"> Perempuan
+
+      <label>Hobi:</label>
+      <input type="checkbox" value="Menari"> Menari
+      <input type="checkbox" value="Musik"> Musik
+      <input type="checkbox" value="Olahraga"> Olahraga
+
+      <label>Alamat:</label>
+      <textarea id="alamat"></textarea>
+
+      <br><br>
+      <input type="submit" value="Daftar">
+    </form>
+
+    <div id="hasil"></div>
+  </div>
+
+  <!-- GALLERY -->
+  <div id="gallery" class="section">
+    <h3>🎭 Gallery</h3>
+    <p>💃 Tari Tradisional</p>
+    <p>🕺 Tari Modern</p>
+    <p>🎶 Latihan Musik</p>
+  </div>
+
+  <!-- JADWAL -->
+  <div id="jadwal" class="section">
+    <h3>📅 Jadwal Latihan</h3>
+    <ul>
+      <li>Senin & Rabu : 16.00 - 18.00</li>
+      <li>Sabtu : 15.00 - 17.00</li>
+    </ul>
+  </div>
+
+</div>
+</div>
+
+<footer style="text-align:center; padding:10px; background:#8b0000; color:white;">
+  © 2026 Sanggar Panglimah
+</footer>
+
+<script>
+function tampil(menu, el){
+  let sections = document.querySelectorAll('.section');
+  sections.forEach(s => s.style.display='none');
+
+  document.getElementById(menu).style.display='block';
+
+  // aktif menu nav
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));
+
+  el.classList.add('active');
+}
+
+// FORM
+function kirimData(e){
+  e.preventDefault();
+
+  let nama = document.getElementById('nama').value;
+  let email = document.getElementById('email').value;
+  let alamat = document.getElementById('alamat').value;
+
+  document.getElementById('hasil').innerHTML =
+    "<h4>✅ Data Berhasil Dikirim!</h4>" +
+    "Nama: " + nama + "<br>" +
+    "Email: " + email + "<br>" +
+    "Alamat: " + alamat;
+}
+</script>
+
+</body>
+</html>
